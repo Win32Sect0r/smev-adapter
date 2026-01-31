@@ -1,0 +1,18 @@
+replicaCount: 1
+
+resources:
+  requests:
+    memory: '1Gi'
+    cpu: '1'
+  limits:
+    memory: '4Gi'
+    cpu: '2'
+
+services:
+  - name: plugin-integration-adapter
+    type: NodePort
+    ports:
+    - name: plugin-rest
+      port: 7589
+      targetPort: 7589
+      nodePort: 31072

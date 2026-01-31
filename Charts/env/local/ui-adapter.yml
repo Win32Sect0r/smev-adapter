@@ -1,0 +1,25 @@
+replicaCount: 1
+
+resources:
+  requests:
+    memory: '900Mi'
+    cpu: '500m'
+  limits:
+    memory: '1500Mi'
+    cpu: '1'
+
+services:
+  - name: ui-adapter
+    type: NodePort
+    ports:
+    - name: ui-adapter
+      port: 8083
+      targetPort: 8083
+      nodePort: 31101
+
+extraEnvVars:
+  service__scl_statistics_archiving: "enabled"
+  jwt_token_name: "adaptersecretname"
+  jwt_token_secret: "adaptersecrettoken"
+  jwt_token_expiration: "4800"
+  jwt_token_refresh: "3600"
